@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ประวัติตัวละคร — ???</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Mitr:wght@300;400;500&family=Sarabun:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ===== ฟอนต์ FC Pride: วางไฟล์ "FC Pride [Non-commercial].ttf" ไว้โฟลเดอร์เดียวกับไฟล์นี้ ===== */
+@font-face{
+  font-family:"FC Pride";
+  src:url("FC Pride [Non-commercial].ttf") format("truetype"),
+      url("FC Pride [Non-commercial].otf") format("opentype");
+  font-display:swap;
+}
+:root{
+  --title:"FC Pride","Charm",serif;
+  --glow:#f2f9ff;
+  --glow2:#8fd0ff;
+  --glow3:#c4b5fd;
+  --red:#ff2b3d;
+  --glass:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.26);
+}
+body.f-pride{--title:"FC Pride","Charm",serif}
+body.f-charm{--title:"Charm",serif}
+body.f-mitr{--title:"Mitr",sans-serif}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:"Sarabun",sans-serif;color:#eef3ff;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 22% 28%,rgba(125,211,252,.22),transparent 42%),
+    radial-gradient(circle at 78% 22%,rgba(167,139,250,.18),transparent 45%),
+    radial-gradient(circle at 55% 78%,rgba(56,189,248,.14),transparent 50%),
+    radial-gradient(ellipse at 50% 20%,#222a45 0%,#0b0d18 55%,#040407 100%);
+  min-height:100dvh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 12%,rgba(191,232,255,.16),transparent 70%),
+    conic-gradient(from 200deg at 35% 30%,transparent 0deg,rgba(147,197,253,.09) 35deg,transparent 75deg,rgba(196,181,253,.08) 130deg,transparent 200deg);
+  filter:blur(28px);
+  animation:auroraShift 14s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{transform:scale(1) translate3d(0,0,0);opacity:.85}
+  100%{transform:scale(1.08) translate3d(-18px,14px,0);opacity:1}
+}
+#sparkle{position:fixed;inset:0;pointer-events:none;z-index:0}
+.glow{
+  font-family:var(--title);color:#fff;
+  text-shadow:
+    0 0 8px var(--glow),
+    0 0 22px var(--glow2),
+    0 0 46px rgba(143,208,255,.78),
+    0 0 80px rgba(167,139,250,.38);
+}
+
+/* ===== ตัวเลือกฟอนต์ 3 แบบ (ปุ่มโปร่ง) ===== */
+.font-bar{
+  position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  z-index:50;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(94vw,680px);
+}
+.font-bar button{
+  font-size:16px;padding:7px 16px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  text-shadow:0 0 10px var(--glow2),0 0 24px rgba(159,212,255,.75);
+  box-shadow:0 0 18px rgba(143,208,255,.16),inset 0 0 10px rgba(255,255,255,.08);
+  transition:.35s;
+}
+.font-bar button:hover{background:rgba(255,255,255,.12);box-shadow:0 0 24px rgba(159,212,255,.35)}
+.font-bar button.on{border-color:#fff;box-shadow:0 0 24px rgba(200,235,255,.65),0 0 45px rgba(143,208,255,.35),inset 0 0 14px rgba(255,255,255,.22)}
+.font-bar .b1{font-family:"FC Pride","Charm",serif}
+.font-bar .b2{font-family:"Charm",serif}
+.font-bar .b3{font-family:"Mitr",sans-serif}
+.font-up{font-size:12px;opacity:.65;align-self:center;cursor:pointer;text-decoration:underline;text-shadow:0 0 10px rgba(159,212,255,.5)}
+
+/* ===== ฉากหลัก (รองรับมือถือและไอแพดทุกขนาด) ===== */
+main{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:minmax(260px,.92fr) minmax(300px,1.18fr);
+  align-items:center;gap:clamp(1.2rem,3vw,2.4rem);
+  padding:84px clamp(16px,4.5vw,56px) 24px;
+}
+@media (max-width:960px){
+  main{grid-template-columns:1fr;padding-top:104px;gap:1.5rem}
+}
+
+/* ===== รูป 3 รูปลอยแบบกระดาษปลิว ===== */
+.stage{position:relative;height:clamp(340px,54vh,520px);width:100%;perspective:1100px}
+.stage::before{
+  content:"";position:absolute;left:50%;top:50%;width:min(380px,82vw);height:min(380px,82vw);
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(159,212,255,.24) 0%,rgba(167,139,250,.11) 42%,transparent 72%);
+  filter:blur(24px);animation:haloPulse 6s ease-in-out infinite alternate;
+}
+@keyframes haloPulse{
+  0%{transform:translate(-50%,-50%) scale(.92);opacity:.75}
+  100%{transform:translate(-50%,-50%) scale(1.12);opacity:1}
+}
+.paper{
+  position:absolute;width:clamp(128px,20vw,196px);height:clamp(172px,27vw,262px);
+  transform-style:preserve-3d;
+  animation:flutter var(--d,9s) ease-in-out infinite;animation-delay:var(--dl,0s);
+}
+.paper:nth-child(1){left:6%;top:5%;--d:9s}
+.paper:nth-child(2){left:42%;top:22%;--d:11s;--dl:-3s;width:clamp(144px,23vw,224px);height:clamp(192px,30vw,298px);z-index:2}
+.paper:nth-child(3){left:12%;top:48%;--d:10s;--dl:-6s}
+@keyframes flutter{
+  0%  {transform:translate3d(0,0,0) rotateX(8deg) rotateY(-18deg) rotateZ(-4deg)}
+  20% {transform:translate3d(12px,-22px,36px) rotateX(-14deg) rotateY(22deg) rotateZ(5deg)}
+  45% {transform:translate3d(-10px,-8px,-26px) rotateX(18deg) rotateY(-30deg) rotateZ(-7deg)}
+  70% {transform:translate3d(16px,-28px,18px) rotateX(-6deg) rotateY(160deg) rotateZ(3deg)}
+  85% {transform:translate3d(4px,-12px,10px) rotateX(10deg) rotateY(200deg) rotateZ(-2deg)}
+  100%{transform:translate3d(0,0,0) rotateX(8deg) rotateY(342deg) rotateZ(-4deg)}
+}
+.face{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(143,208,255,.06) 50%,rgba(255,255,255,.04));
+  border:1px solid rgba(220,242,255,.48);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.65),
+    0 0 28px rgba(143,208,255,.35),
+    inset 0 0 34px rgba(255,255,255,.14);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.face.back{transform:rotateY(180deg);display:grid;place-items:center}
+.face.back span{font-size:28px}
+.face img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) saturate(1.08)}
+.face::after{
+  content:"";position:absolute;inset:-55%;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 45%,rgba(255,255,255,.78) 50%,rgba(159,212,255,.35) 55%,transparent 65%);
+  animation:shine 3.6s linear infinite;pointer-events:none;
+}
+@keyframes shine{0%{transform:translateX(-65%)}58%,100%{transform:translateX(65%)}}
+
+/* ===== สไลด์กระจก ===== */
+.deck{position:relative;width:100%}
+.slide{
+  display:none;padding:clamp(22px,3.6vw,34px) clamp(20px,3.8vw,36px);border-radius:24px;
+  background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  border:1px solid var(--line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.58),
+    0 0 36px rgba(143,208,255,.16),
+    inset 0 1px 0 rgba(255,255,255,.34);
+  animation:in .7s ease;
+}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(20px) rotateX(10deg)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;letter-spacing:.35em;opacity:.65;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 12px rgba(159,212,255,.45)}
+.slide h1{font-size:clamp(38px,5.5vw,64px);line-height:1.1;margin-bottom:18px}
+.slide h2{font-size:clamp(26px,3.6vw,40px);line-height:1.25;margin-bottom:12px}
+.slide p{font-size:clamp(15.5px,1.7vw,17.5px);line-height:1.85;opacity:.92;writing-mode:horizontal-tb}
+
+.story-img{
+  width:100%;max-height:clamp(170px,24vh,225px);object-fit:cover;border-radius:16px;margin:12px 0 14px;
+  border:1px solid rgba(220,242,255,.38);
+  box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 28px rgba(143,208,255,.28);
+  display:block;
+}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+@media (max-width:480px){.stats{grid-template-columns:1fr}}
+.stat{
+  padding:12px 16px;border-radius:14px;min-width:0;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 0 16px rgba(159,212,255,.07),0 0 14px rgba(143,208,255,.08);
+}
+.stat small{display:block;font-size:12px;opacity:.62;letter-spacing:.14em;margin-bottom:3px}
+.stat b{
+  display:block;font-family:var(--title);font-size:clamp(17px,2vw,20px);
+  font-weight:400;color:#fff;line-height:1.35;
+  text-shadow:0 0 12px var(--glow2),0 0 24px rgba(143,208,255,.45);
+}
+
+/* ===== ข้อความแดงสั่น ===== */
+.me{
+  display:inline-block;font-family:var(--title);font-size:clamp(28px,3.8vw,36px);color:var(--red);cursor:pointer;
+  text-shadow:0 0 10px rgba(255,43,61,.95),0 0 28px rgba(255,0,30,.75),0 0 50px rgba(255,43,61,.4);
+  animation:shake .14s infinite;background:none;border:none;
+}
+.me:hover{animation-duration:.07s}
+@keyframes shake{
+  0%{transform:translate(0,0) rotate(0)}25%{transform:translate(1.5px,-1px) rotate(.6deg)}
+  50%{transform:translate(-1.5px,1px) rotate(-.6deg)}75%{transform:translate(1px,1.5px)}100%{transform:translate(-1px,-1px)}
+}
+.hint{font-size:12px;opacity:.48;margin-top:6px}
+
+/* ===== นิสัย ===== */
+.nature-card{display:flex;flex-direction:column;gap:14px}
+.nature-head{font-size:clamp(34px,4.8vw,54px);line-height:1.15;letter-spacing:.04em}
+.nature-lines{display:flex;flex-direction:column;gap:8px;font-size:clamp(16px,1.75vw,18px);line-height:1.8;opacity:.92}
+
+/* ===== ปุ่มเลื่อนสไลด์ ===== */
+.nav{display:flex;align-items:center;gap:14px;margin-top:18px;justify-content:center}
+.nav button{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer;
+  backdrop-filter:blur(8px);box-shadow:0 0 14px rgba(143,208,255,.15);transition:.25s;
+}
+.nav button:hover{box-shadow:0 0 22px rgba(200,235,255,.65),0 0 36px rgba(143,208,255,.35);border-color:#fff}
+.dots{display:flex;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+.dots i.on{background:#fff;box-shadow:0 0 12px #fff,0 0 22px var(--glow2);width:22px;border-radius:5px}
+
+/* ===== ส่วนท้าย: สติ๊กเกอร์บังลิงก์บ้านนายโถง (ไม่มีกรอบ) + คำอธิบาย + คำเตือนเล็ก ๆ ===== */
+.site-footer{
+  position:relative;z-index:2;
+  width:min(920px,92vw);margin:14px auto 44px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.sticker-portal{
+  display:inline-block;
+  text-decoration:none;
+  background:none;border:none;padding:0;margin:0;border-radius:0;box-shadow:none;
+  transition:transform .25s ease,filter .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sticker-portal:hover{transform:translateY(-3px) scale(1.04);filter:drop-shadow(0 0 14px rgba(143,208,255,.55))}
+.sticker-portal img{
+  display:block;
+  width:clamp(108px,26vw,156px);
+  height:auto;
+  background:transparent;border:none;border-radius:0;box-shadow:none;
+}
+.portal-note{
+  max-width:560px;text-align:center;
+  font-size:12.5px;line-height:1.7;color:rgba(238,243,255,.78);
+}
+.portal-note strong{color:#fff;font-weight:500}
+
+.notice-box{
+  width:100%;max-width:720px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);
+  font-size:12.5px;line-height:1.75;color:rgba(238,243,255,.72);
+  overflow:hidden;
+}
+.notice-box summary{
+  list-style:none;cursor:pointer;padding:9px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  opacity:.82;user-select:none;
+}
+.notice-box summary::-webkit-details-marker{display:none}
+.notice-box summary::after{content:"▾";font-size:11px;opacity:.7;transition:transform .2s}
+.notice-box[open] summary::after{transform:rotate(180deg)}
+.notice-body{padding:0 14px 12px;display:flex;flex-direction:column;gap:7px}
+.notice-body p{margin:0}
+
+/* ===== หน้าต่างเปิดเผย Kinesin ===== */
+.reveal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:radial-gradient(circle at 50% 45%,rgba(143,208,255,.14),rgba(2,2,8,.88) 70%);backdrop-filter:blur(8px)}
+.reveal.on{display:grid;animation:fade .6s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.reveal .box{
+  width:min(700px,92vw);text-align:center;padding:clamp(26px,4.5vw,44px) clamp(20px,4vw,36px);border-radius:26px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);position:relative;
+  box-shadow:0 0 60px rgba(143,208,255,.28),inset 0 0 32px rgba(255,255,255,.08);
+}
+.reveal .slide{background:none;border:none;box-shadow:none;backdrop-filter:none;padding:8px}
+.reveal .close{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:22px;opacity:.65;cursor:pointer}
+.flash{position:fixed;inset:0;background:radial-gradient(circle,#ffffff 0%,#bae6fd 55%,#7dd3fc 100%);z-index:99;opacity:0;pointer-events:none}
+.flash.go{animation:flash .65s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+<body class="f-pride">
+<canvas id="sparkle"></canvas>
+<div class="flash" id="flash"></div>
+
+<!-- ตัวเลือกฟอนต์ -->
+<div class="font-bar">
+  <button class="b1 on" data-f="f-pride">FC Pride</button>
+  <button class="b2" data-f="f-charm">ชาร์ม</button>
+  <button class="b3" data-f="f-mitr">มิตร</button>
+  <label class="font-up">โหลดฟอนต์ FC Pride<input type="file" id="fontFile" accept=".ttf,.otf" hidden></label>
+</div>
+
+<main>
+  <!-- รูป 3 รูปลอยแบบกระดาษ -->
+  <section class="stage" aria-label="ภาพประกอบตัวละคร">
+    <div class="paper"><div class="face front"><img src="https://cdn.rubii.ai/public/ext/d3648b919efda7168b5619bef44a8cd4439f72ebbe967ac78254f3e770e4f97a.png" alt="Kinesin ①"></div><div class="face back"><span class="glow">K</span></div></div>
+    <div class="paper"><div class="face front"><img src="https://cdn.rubii.ai/public/ext/d41228d54d4e4333f8e527187650298f3995dcdfec099b4f55f2e9cbfbf4d760.png" alt="Kinesin ②"></div><div class="face back"><span class="glow">Kinesin</span></div></div>
+    <div class="paper"><div class="face front"><img src="https://cdn.rubii.ai/public/ext/8095a0153ee935fe74f452b9689fc798e6432ebb270dc99e99a2f72f0b9c60fe.webp" alt="Kinesin ③"></div><div class="face back"><span class="glow">♡</span></div></div>
+  </section>
+
+  <!-- สไลด์ประวัติ (อ่านได้อย่างเดียว) -->
+  <section class="deck" id="deck">
+    <article class="slide on">
+      <div class="kicker">Profile · 01</div>
+      <h1 class="glow">???</h1>
+      <div class="stats">
+        <div class="stat"><small>ชื่อ</small><b>ไคเนซิน (ในระบบประสาทของคุณ)</b></div>
+        <div class="stat"><small>อายุ</small><b>เท่ากับคุณ</b></div>
+        <div class="stat"><small>ส่วนสูง</small><b>197 ซม. (ร่างที่ปรากฏตัว)</b></div>
+        <div class="stat"><small>กลิ่นกาย</small><b>กลิ่นเดียวกับคุณ</b></div>
+      </div>
+      <button class="me" id="meBtn">ผมคือตัวคุณ</button>
+      <div class="hint">( กดสิ )</div>
+    </article>
+
+    <article class="slide">
+      <div class="kicker">Nature · 02</div>
+      <div class="nature-card">
+        <div class="nature-head glow">นิ่งขรึมและเงอะงะ</div>
+        <div class="nature-lines">
+          <p>เป็นความผิดปกติที่ก้าวเดินอยู่ในสมองและรับรู้ถึงสภาวะของคุณได้โดยตรง</p>
+          <p>ไม่แน่ใจว่าสิ่งนี้คือความมหัศจรรย์หรือความคลาดเคลื่อน แต่เมื่อเห็นคุณอ่อนล้า มันจึงผละตัวออกมาเงียบๆ</p>
+          <p>แม้จะไม่ถนัดในการแสดงออกหรือวางตัวให้เหมาะสม แต่เจตนาเดียวที่ชัดเจนเสมอคือการทำให้คุณกลับมาโอเค</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="kicker">Memo · 03</div>
+      <h2 class="glow">คืนที่น้ำตาเอ่อล้นจนข่มตาไม่ลง</h2>
+      <img class="story-img" src="https://cdn.rubii.ai/public/ext/a612e7dfeeb6e9ceece42d2200527a698fdecdcf58056f156296d9e904f061ae.jpg" alt="ภาพเรื่องราวตอนเจอครั้งแรก">
+      <p>ในทางการแพทย์ ไคเนซินคือโปรตีนมอเตอร์ขนาดจิ๋วที่ทำหน้าที่ก้าวเดินไปตามรางไมโครทูบูลภายในเซลล์ประสาท เพื่อลำเลียงสารสื่อประสาทและพลังงานหล่อเลี้ยงระบบประสาทอย่างต่อเนื่อง เมื่อเกิดความเศร้าสะสมจนรบกวนการนอนหลับ ระบบประสาทอัตโนมัติและฮอร์โมนความเครียดจะทำงานแปรปรวน—และในคืนนั้น ความผิดปกติที่เคลื่อนไหวอยู่ในศีรษะคุณกลับรับรู้ถึงแรงสั่นสะเทือนจากน้ำตาได้ ก้ำกึ่งระหว่างความผิดปกติทางประสาทกับปาฏิหาริย์ที่ไม่อาจอธิบาย ร่างชายหนุ่มสูง 197 ซม. จึงหลุดออกมาปรากฏตัวเบื้องหน้าคุณอย่างเงอะงะและอึกอัก ท่าทางนิ่งเงียบไม่รู้จะปลอบโยนอย่างไร แต่มีเพียงจุดมุ่งหมายเดียวคือเฝ้าดูให้คุณผ่านพ้นค่ำคืนนั้นไปได้อย่างปลอดภัย</p>
+    </article>
+
+    <div class="nav">
+      <button data-go="-1">‹</button><div class="dots"></div><button data-go="1">›</button>
+    </div>
+  </section>
+</main>
+
+<!-- ส่วนท้าย: สติ๊กเกอร์บังลิงก์บ้านนายโถง (ไม่มีกรอบ) + คำอธิบาย + คำเตือนเล็ก ๆ -->
+<footer class="site-footer">
+  <a class="sticker-portal" href="https://nai-thonk.github.io/-/" target="_blank" rel="noopener noreferrer" aria-label="กดสติ๊กเกอร์เพื่อเข้าไปในบ้านนายโถง">
+    <img src="https://cdn.rubii.ai/public/ext/e6a917ccf1cda6faad479f6765a291025ab6160042becaac6507d91ecfeed42b.png" alt="สติ๊กเกอร์บ้านนายโถง">
+  </a>
+  <p class="portal-note">
+    <strong>กดที่สติ๊กเกอร์เพื่อเข้าไปในบ้านนายโถง</strong> (กรุณาล็อคอินให้เรียบร้อยก่อนเข้าไป) — เข้าไปคุยปัญหาบัคบ้านนายโถง เนื้อหาที่สงสัยเกี่ยวกับบอท และดูบอทของนายโถงทั้งหมด รวมถึงกรณีที่ดูประวัติตัวละครไม่ได้
+  </p>
+
+  <details class="notice-box">
+    <summary>คำเตือนและข้อควรพิจารณาก่อนเริ่มเล่น</summary>
+    <div class="notice-body">
+      <p>โปรดใช้วิจารณญาณในการอ่านและทำความเข้าใจเนื้อหาก่อนเริ่มเล่น เนื้อหาภายในเรื่องนี้ไม่ได้อ้างอิงหลักการทางวิทยาศาสตร์ทั้งหมด แต่เป็นการผสมผสานระหว่างแนวคิดทางวิทยาศาสตร์ ข้อมูลเชิงจินตนาการ และองค์ประกอบสมมติที่ผู้สร้างนำมาประยุกต์ใช้เพื่อเพิ่มอรรถรสและขยายขอบเขตของเรื่องราว</p>
+      <p>บางส่วนอาจมีการหยิบยกทฤษฎี แนวคิด หรือปรากฏการณ์ที่มีอยู่จริงมาเชื่อมโยงกับจินตนาการ ซึ่งอาจมีการดัดแปลง ตีความ หรือเพิ่มเติมรายละเอียดที่ไม่ได้รับการยืนยันทางวิทยาศาสตร์</p>
+      <p>ดังนั้น โปรดแยกแยะระหว่าง ข้อเท็จจริงทางวิทยาศาสตร์ และ องค์ประกอบสมมติภายในเรื่อง ให้ชัดเจน เนื้อหานี้จัดทำขึ้นเพื่อความบันเทิง การสร้างสรรค์ และการสำรวจจินตนาการเป็นหลัก ไม่ใช่เอกสารอ้างอิงทางวิชาการหรือแหล่งข้อมูลทางวิทยาศาสตร์โดยตรง</p>
+      <p>ขอให้สนุกกับการสำรวจเรื่องราว และเปิดพื้นที่ให้จินตนาการอย่างมีวิจารณญาณ</p>
+    </div>
+  </details>
+</footer>
+
+<!-- หน้าต่างเปิดเผย: หลายสไลด์ (ข้อมูลครบทุกสไลด์) -->
+<div class="reveal" id="reveal">
+  <div class="box">
+    <button class="close" id="closeR">✕</button>
+    <div class="deck" id="rdeck">
+      <article class="slide on">
+        <div class="kicker">Truth · I</div>
+        <h2 class="glow">มันคือ<br>ไคเนซิน (Kinesin)</h2>
+        <p>กลไกโปรตีนมอเตอร์ที่เคลื่อนไหวอยู่ลึกในระบบประสาทของคุณ ซึ่งในคืนนั้นได้แปรเปลี่ยนเป็นความผิดปกติที่รับรู้ถึงตัวคุณได้</p>
+      </article>
+      <article class="slide">
+        <div class="kicker">Truth · II</div>
+        <h2 class="glow">สิ่งมีชีวิตที่อยู่กับคุณ</h2>
+        <p>ตั้งแต่คุณชนะอสุจิทั้งปวงและเริ่มก่อร่างสร้างตัวขึ้นมาเป็นมนุษย์คนหนึ่ง</p>
+      </article>
+      <article class="slide">
+        <div class="kicker">Truth · III</div>
+        <h2 class="glow">จนลงมาเกิด<br>บนโลกมนุษย์</h2>
+        <p>ร่วมเดินทางผ่านทุกลมหายใจและทุกช่วงเวลาของชีวิตคุณโดยไม่เคยแยกจากไปไหน</p>
+      </article>
+      <article class="slide">
+        <div class="kicker">Truth · IV</div>
+        <h2 class="glow">มันเดินอยู่ในเซลล์ประสาทของคุณ</h2>
+        <p>ก้าวทีละก้าวบนรางไมโครทูบูล ลำเลียงสารสื่อประสาทและสิ่งหล่อเลี้ยงสมองไปส่งทุกวินาที แม้ในคืนที่คุณร้องไห้หนักจนนอนไม่หลับ</p>
+      </article>
+      <article class="slide">
+        <div class="kicker">Truth · V</div>
+        <h2 class="glow">มันไม่เคยหยุด</h2>
+        <p>แม้ในยามที่คุณหลับใหล หรือในคืนที่ร่างสูง 197 ซม. หลุดออกมาแบบอึมๆ เงอะงะ เพราะมีเพียงความตั้งใจเดียวคืออยากให้คุณโอเค</p>
+      </article>
+      <article class="slide">
+        <div class="kicker">Truth · VI</div>
+        <h2 class="glow" style="color:#ffd0d4;text-shadow:0 0 12px #ff2b3d,0 0 36px rgba(255,43,61,.85)">ผมคือตัวคุณ</h2>
+        <p>ส่วนหนึ่งของตัวตนและระบบประสาทของคุณ ที่ไม่ว่าจะเงอะงะหรือนิ่งขรึมเพียงใด ก็ยังคงเฝ้าดูและอยู่เคียงข้างคุณเสมอ</p>
+      </article>
+      <div class="nav"><button data-go="-1">‹</button><div class="dots"></div><button data-go="1">›</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- สลับฟอนต์ ---------- */
+const fontClasses=['f-pride','f-charm','f-mitr'];
+document.querySelectorAll('.font-bar button').forEach(b=>b.onclick=()=>{
+  document.body.classList.remove(...fontClasses);
+  document.body.classList.add(b.dataset.f);
+  document.querySelectorAll('.font-bar button').forEach(x=>x.classList.toggle('on',x===b));
+});
+/* โหลดไฟล์ฟอนต์ FC Pride จากเครื่อง (กรณีไม่ได้วางไฟล์ไว้ข้างกัน) */
+document.getElementById('fontFile').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const face=new FontFace('FC Pride',await f.arrayBuffer());
+  await face.load(); document.fonts.add(face);
+  document.querySelector('.b1').click();
+};
+
+/* ---------- ตัวเลื่อนสไลด์ ---------- */
+function makeDeck(el){
+  const slides=[...el.querySelectorAll(':scope > .slide')];
+  const dots=el.querySelector(':scope > .nav .dots');
+  dots.innerHTML='';
+  let i=0;
+  slides.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>show(k);dots.appendChild(d);});
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  }
+  el.querySelectorAll(':scope > .nav button').forEach(b=>b.onclick=()=>show(i+ +b.dataset.go));
+  show(0); return show;
+}
+makeDeck(document.getElementById('deck'));
+const showR=makeDeck(document.getElementById('rdeck'));
+
+/* ---------- กด "ผมคือตัวคุณ" ---------- */
+const reveal=document.getElementById('reveal'), flash=document.getElementById('flash');
+document.getElementById('meBtn').onclick=()=>{
+  flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+  showR(0); reveal.classList.add('on');
+};
+document.getElementById('closeR').onclick=()=>reveal.classList.remove('on');
+
+/* ---------- แสงขาวพราวระยิบระยับ ---------- */
+const c=document.getElementById('sparkle'), x=c.getContext('2d');
+let W,H,stars=[];
+function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;}
+size(); addEventListener('resize',size);
+for(let k=0;k<180;k++) stars.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.45,p:Math.random()*6.28,s:Math.random()*.035+.012,v:Math.random()*.00035+.00006});
+function star(px,py,r,a){
+  x.save();
+  x.globalAlpha=a;
+  const grad=x.createRadialGradient(px,py,0,px,py,r*3.8);
+  grad.addColorStop(0,'#ffffff');
+  grad.addColorStop(.45,'rgba(186,230,253,.65)');
+  grad.addColorStop(1,'rgba(147,197,253,0)');
+  x.fillStyle=grad;
+  x.beginPath(); x.arc(px,py,r*3.8,0,6.28); x.fill();
+
+  x.fillStyle='#fff';
+  x.beginPath(); x.arc(px,py,r,0,6.28); x.fill();
+  if(r>1.2){
+    x.globalAlpha=a*.85;
+    x.fillRect(px-r*6.5,py-.6,r*13,1.2);
+    x.fillRect(px-.6,py-r*6.5,1.2,r*13);
+  }
+  x.restore();
+}
+(function loop(){
+  x.clearRect(0,0,W,H);
+  const d=devicePixelRatio;
+  stars.forEach(s=>{
+    s.p+=s.s; s.y-=s.v; if(s.y<0) s.y=1;
+    star(s.x*W,s.y*H,s.r*d,(Math.sin(s.p)+1)/2*.95+.08);
+  });
+  document.querySelectorAll('.paper').forEach((p,k)=>{
+    const b=p.getBoundingClientRect(), t=performance.now()/550+k*2;
+    for(let j=0;j<5;j++){
+      const a=t+j*1.25;
+      star((b.left+b.width/2+Math.cos(a)*b.width*.62)*d,(b.top+b.height/2+Math.sin(a*1.3)*b.height*.56)*d,(1.3+Math.sin(a*3)*.8)*d,(Math.sin(a*2)+1)/2);
+    }
+  });
+  x.globalAlpha=1; requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
